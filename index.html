@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kokopop — Pedidos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="logo">
+    <span class="logo-koko">KOKO</span><span class="logo-pop">POP</span><span class="logo-dot">🐱</span>
+  </div>
+  <p class="logo-sub">Fanmerch Store — Control de Pedidos</p>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Nuevo pedido</h2>
+
+    <section>
+      <h3>Cliente</h3>
+      <div class="grid-2">
+        <label>No. pedido<input type="number" id="numPedido" value="1" min="1"></label>
+        <label>Fecha<input type="date" id="fecha"></label>
+        <label>Nombre completo<input type="text" id="nombre" placeholder="Nombre completo del cliente"></label>
+        <label>IG / Celular<input type="text" id="ig" placeholder="@usuario o número"></label>
+      </div>
+    </section>
+
+    <section>
+      <h3>Dirección de envío</h3>
+      <div class="grid-1">
+        <label>Calle y número<input type="text" id="calle" placeholder="Calle Azahares No. 55"></label>
+      </div>
+      <div class="grid-3">
+        <label>Colonia<input type="text" id="colonia" placeholder="Col. Las Peñitas"></label>
+        <label>CP<input type="text" id="cp" placeholder="52920" maxlength="5"></label>
+        <label>Ciudad y Estado<input type="text" id="ciudad" placeholder="Atizapán, Edo. Méx."></label>
+      </div>
+    </section>
+
+    <section>
+      <h3>Productos</h3>
+      <div class="items-wrap">
+        <table class="items-table">
+          <thead>
+            <tr>
+              <th class="col-desc">Producto / Detalle</th>
+              <th class="col-qty">Cant.</th>
+              <th class="col-price">Precio c/u</th>
+              <th class="col-total">Total</th>
+              <th class="col-rm"></th>
+            </tr>
+          </thead>
+          <tbody id="itemsBody"></tbody>
+        </table>
+      </div>
+      <button class="btn-ghost" onclick="addItem()">+ Agregar producto</button>
+    </section>
+
+    <section>
+      <h3>Envío y totales</h3>
+      <div class="grid-2">
+        <label>Método de envío
+          <select id="envioTipo" onchange="updateEnvio()">
+            <option value="80">Correos de México — $80</option>
+            <option value="custom">Paquetería privada (capturar monto)</option>
+          </select>
+        </label>
+        <label>Monto envío (MXN)<input type="number" id="envioMonto" value="80" min="0" onchange="calcTotals()"></label>
+      </div>
+      <div class="totals-box">
+        <div class="total-row"><span>Subtotal</span><span id="subtotal">$0</span></div>
+        <div class="total-row"><span>Envío</span><span id="envioDisplay">$80</span></div>
+        <div class="total-row total-grand"><span>Total general</span><span id="totalGeneral">$80</span></div>
+        <div class="divider"></div>
+        <div class="total-row total-pago"><span>1er pago — al confirmar</span><span id="primerPago">$0</span></div>
+        <div class="total-row total-pago"><span>2do pago — antes de enviar</span><span id="segundoPago">$80</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h3>Diseño</h3>
+      <div class="grid-2">
+        <label>Tipo de diseño
+          <select id="tipoDiseño">
+            <option value="general">Diseño general propio</option>
+            <option value="cliente">Cliente envía su diseño</option>
+            <option value="yo">Yo diseño desde cero</option>
+          </select>
+        </label>
+        <label>Notas adicionales<input type="text" id="notas" placeholder="Instrucciones, fecha límite, etc."></label>
+      </div>
+    </section>
+
+    <button class="btn-primary" onclick="generateAll()">Generar DM y ficha de pedido →</button>
+  </div>
+
+  <div class="card" id="outputCard" style="display:none">
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('dm', this)">Mensaje DM</button>
+      <button class="tab" onclick="switchTab('ficha', this)">Ficha de pedido</button>
+    </div>
+
+    <div id="dmPanel">
+      <pre class="output-text" id="dmText"></pre>
+      <button class="btn-copy" onclick="copyText('dmText', this)">Copiar mensaje</button>
+    </div>
+
+    <div id="fichaPanel" style="display:none">
+      <div class="ficha" id="fichaPreview"></div>
+      <button class="btn-copy" onclick="printFicha()">Imprimir / Guardar PDF</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>Made to feel</span>
+  <span>771 794 8519</span>
+  <span>@kokopop.mx</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
